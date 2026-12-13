@@ -1,0 +1,18 @@
+so the idea is that ZealOS is the troubleshooter that can recompile/rebuild the main core system
+well the ring3 will be added and zealos will still be functionable as a troubleshooter or just some backdoor for ring0 thingy
+the main core components will be somewhat compilable with HC and added some additional marks to have more customization of the file
+
+well add markers that are like #COMP# will be HC partion that is executed at native speed where the main logic or any other information is stored
+
+also could i still make ZealOS as critical ring3 process that just is always on that eats some kb or mb of memory 24/7 and records data and there is a little scheduler that allows to share every data from ZealOS and ring3 OS but if the memory is corrupted then ring0 just kills itself on ring3 and creates some kind of a capsule(a hardcoded value that cannot be overloaded by the OS' rules)
+i have an idea for ring0 troubleshooter, it would have almost every ring3 or any ring state hardcoded right into the motherboard, like the boot screen on the laptops, like every state is 1-5bytes and every bit is a mask that tells what happened or just have the information, like 0xg5 is 0 working x stub g cpu overload, 5 non critical crash and additional information on other bytes, like for every state there is a little 6byte block with information
+
+make ZealOS but optimized edition, like with SSE2 and AVX2 thingies, and just make the ZealOS less naive
+
+custom binary format for #COMP# that is readable editable code not like C or ASM but HolyC
+
+runtime Verification(PCLMULQDQ CRC32C), like whhen the executable boots and survives a clean heartbeat window(e.g., 1,000 scheduler ticks without a #PF/#GP or watchdog trip), the Ring-0 supervisor promotes .code_active + the current #COMP# HolyC text into .code_lkg and updates CRC32C_LKG
+HolyC editing(#COMP#) at any time(or when a crash traps into Ring 0), the ZealOS troubleshooter reads the #COMP# source section directly out of the executable, lets user modify the HolyC logic, recompiles only that #COMP# block into .code_active, and hot-patches the jump table
+self healing on corruption if newly edited #COMP# code crashes or corrupts memory then ring 0 writes the 6-byte fault bitmask capsule to motherboard CMOS(0x70/0x71) and then ring 0 immediately overwrites the broken .code_active pages with .code_lkg and restarts the ring-3 process—giving you automatic rollback to the latest uncorrupted code even before you open the troubleshooter
+
+i have a shitty idea and im too lazy to make it
